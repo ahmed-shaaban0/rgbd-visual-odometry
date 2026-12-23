@@ -7,7 +7,7 @@ import argparse
 import json
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import asdict
 from pathlib import Path
 
@@ -32,6 +32,10 @@ VARIANTS = {
 def score(poses, seq):
     t, r = rpe(poses, seq.gt, seq.stamps)
     return dict(ate_m=ate(poses, seq.gt), rpe_m_per_s=t, rpe_deg_per_s=r)
+
+
+def result_path(name, variant, seed):
+    return ROOT / "results" / f"{name}_{variant}_s{seed}.json"
 
 
 def run(job):
@@ -64,6 +68,7 @@ def run(job):
         traj.update(closed=closed, loops=np.array([(res.keyframes[e.i], res.keyframes[e.j]) for e in loops]))
     if seed == 0:
         np.savez_compressed(ROOT / "results" / f"traj_{name}_{variant}.npz", **traj)
+    result_path(name, variant, seed).write_text(json.dumps(out, indent=1))  # saved at once, so a crash costs one run
     return out
 
 
@@ -74,13 +79,15 @@ if __name__ == "__main__":
     ap.add_argument("--variants", nargs="+", default=list(VARIANTS))
     ap.add_argument("--seeds", type=int, default=3, help="RANSAC seeds")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--force", action="store_true", help="repeat runs that already have a result")
     args = ap.parse_args()
     (ROOT / "results").mkdir(exist_ok=True)
-    jobs = [(download(args.data, s), s, v, k) for s in args.seq for v in args.variants for k in range(args.seeds)]
+    folders = {s: download(args.data, s) for s in args.seq}
+    todo = [(s, v, k) for s in args.seq for v in args.variants for k in range(args.seeds)]
+    jobs = [(folders[s], s, v, k) for s, v, k in todo if args.force or not result_path(s, v, k).exists()]
     with ProcessPoolExecutor(args.workers) as pool:
-        for r in pool.map(run, jobs):
-            path = ROOT / "results" / f"{r['sequence']}_{r['variant']}_s{r['seed']}.json"
-            path.write_text(json.dumps(r, indent=1))
+        for future in as_completed([pool.submit(run, j) for j in jobs]):
+            r = future.result()
             c = r.get("closed")
             print(
                 f"{r['sequence']:<5} {r['variant']:<9} s{r['seed']} ATE {100 * r['odometry']['ate_m']:6.2f} cm"
