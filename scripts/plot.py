@@ -23,20 +23,22 @@ NAMES = {
 
 
 def trajectories(seqs, variant):
-    fig, axes = plt.subplots(1, len(seqs), figsize=(4.4 * len(seqs), 4.4))
-    for ax, s in zip(np.atleast_1d(axes), seqs):
-        z = np.load(ROOT / "results" / f"traj_{s}_{variant}.npz")
+    """Top view. Panel widths follow the shape of each path, so one metre has the same length everywhere."""
+    paths = [np.load(ROOT / "results" / f"traj_{s}_{variant}.npz") for s in seqs]
+    span = [np.ptp(z["gt"][:, :2], axis=0) + 0.3 for z in paths]
+    fig, axes = plt.subplots(
+        1, len(seqs), figsize=(12, 5), layout="constrained", squeeze=False, width_ratios=[s[0] for s in span]
+    )
+    for ax, name, z in zip(axes[0], seqs, paths):
         gt = np.tile(np.eye(4), (len(z["gt"]), 1, 1))
         gt[:, :3, 3] = z["gt"]
         ax.plot(*z["gt"][:, :2].T, color=INK, lw=1.4, label="Motion capture")
         for key, c, lab in (("odometry", ORANGE, "Odometry only"), ("closed", BLUE, "With loop closure")):
-            ax.plot(*align(z[key], gt)[:, :2, 3].T, color=c, lw=1.8, label=lab)
-        ax.set(title=f"fr1/{s}", xlabel="x (m)", aspect="equal")
-        ax.set_anchor("N")
-    axes = np.atleast_1d(axes)
-    axes[0].set_ylabel("y (m)")
-    h, lab = axes[0].get_legend_handles_labels()
-    fig.legend(h, lab, ncol=3, loc="lower center", bbox_to_anchor=(0.5, -0.05))
+            ax.plot(*align(z[key], gt)[:, :2, 3].T, color=c, lw=1.6, label=lab)
+        ax.set(title=f"fr1/{name}", xlabel="x (m)", aspect="equal")
+    axes[0, 0].set_ylabel("y (m)")
+    h, lab = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, lab, ncol=3, loc="outside lower center")
     fig.savefig(OUT / "trajectories.png")
 
 
@@ -55,8 +57,8 @@ def error_over_time(seq, variant):
 
 def table(runs, seqs):
     print(
-        "| Sequence | Variant | ATE odometry (cm) | ATE with loops (cm) | Drift (cm/s) | Drift (°/s) | Frames/s |\n"
-        "|---|---|---|---|---|---|---|"
+        "| Sequence | Variant | ATE odometry (cm) | ATE with loops (cm) | Drift (cm/s) | Drift (°/s) |\n"
+        "|---|---|---|---|---|---|"
     )
     for s in seqs:
         for v, name in NAMES.items():
@@ -69,7 +71,7 @@ def table(runs, seqs):
                 f"| {s} | {name} | {pm(f('odometry', 'ate_m', 100))} | "
                 + (pm(f("closed", "ate_m", 100)) if "closed" in r[0] else "–")
                 + f" | {f('odometry', 'rpe_m_per_s', 100).mean():.1f} | {f('odometry', 'rpe_deg_per_s').mean():.1f}"
-                + f" | {np.mean([x['fps'] for x in r]):.0f} |"
+                + " |"
             )
 
 
