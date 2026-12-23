@@ -1,0 +1,23 @@
+{
+ "sequence": "xyz",
+ "variant": "sift_kf",
+ "seed": 1,
+ "frames": 796,
+ "path_m": 8.010683963984928,
+ "fps": 2.41729355153698,
+ "keyframes": 77,
+ "lost": 0,
+ "median_inliers": 251.5,
+ "odometry": {
+  "ate_m": 0.05744154130563519,
+  "rpe_m_per_s": 0.019855054079291664,
+  "rpe_deg_per_s": 1.198754832387107
+ },
+ "loops": 107,
+ "loop_seconds": 16.055621199993766,
+ "closed": {
+  "ate_m": 0.011185398832185757,
+  "rpe_m_per_s": 0.01731878793680055,
+  "rpe_deg_per_s": 1.1347957642368434
+ }
+}

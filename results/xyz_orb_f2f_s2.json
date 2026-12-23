@@ -1,0 +1,16 @@
+{
+ "sequence": "xyz",
+ "variant": "orb_f2f",
+ "seed": 2,
+ "frames": 796,
+ "path_m": 8.010683963984928,
+ "fps": 4.112663283795318,
+ "keyframes": 796,
+ "lost": 0,
+ "median_inliers": 514.5,
+ "odometry": {
+  "ate_m": 0.04958495830896959,
+  "rpe_m_per_s": 0.03820189652442269,
+  "rpe_deg_per_s": 1.9611129220219399
+ }
+}

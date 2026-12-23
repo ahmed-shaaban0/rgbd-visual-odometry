@@ -1,0 +1,23 @@
+{
+ "sequence": "room",
+ "variant": "orb_kf",
+ "seed": 2,
+ "frames": 1362,
+ "path_m": 15.975956949998317,
+ "fps": 6.987826609874414,
+ "keyframes": 194,
+ "lost": 0,
+ "median_inliers": 224.5,
+ "odometry": {
+  "ate_m": 0.25901651466984016,
+  "rpe_m_per_s": 0.06340833186966137,
+  "rpe_deg_per_s": 2.552038913329612
+ },
+ "loops": 41,
+ "loop_seconds": 39.74169920000713,
+ "closed": {
+  "ate_m": 0.11488597915210123,
+  "rpe_m_per_s": 0.056622547727531274,
+  "rpe_deg_per_s": 2.3256593045506984
+ }
+}

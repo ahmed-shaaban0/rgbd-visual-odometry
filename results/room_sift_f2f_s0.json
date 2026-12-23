@@ -1,0 +1,16 @@
+{
+ "sequence": "room",
+ "variant": "sift_f2f",
+ "seed": 0,
+ "frames": 1362,
+ "path_m": 15.975956949998317,
+ "fps": 3.6538761776019366,
+ "keyframes": 1362,
+ "lost": 0,
+ "median_inliers": 230.0,
+ "odometry": {
+  "ate_m": 0.22790703000388524,
+  "rpe_m_per_s": 0.06165303104040207,
+  "rpe_deg_per_s": 2.3224798348791027
+ }
+}

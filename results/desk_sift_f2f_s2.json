@@ -1,0 +1,16 @@
+{
+ "sequence": "desk",
+ "variant": "sift_f2f",
+ "seed": 2,
+ "frames": 596,
+ "path_m": 9.31052851296078,
+ "fps": 1.9589738792533409,
+ "keyframes": 596,
+ "lost": 0,
+ "median_inliers": 284.5,
+ "odometry": {
+  "ate_m": 0.08140545550455541,
+  "rpe_m_per_s": 0.0358872160117251,
+  "rpe_deg_per_s": 2.222366223479584
+ }
+}
