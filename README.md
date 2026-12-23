@@ -2,6 +2,8 @@
 
 [![tests](https://github.com/ahmed-shaaban0/rgbd-visual-odometry/actions/workflows/tests.yml/badge.svg)](https://github.com/ahmed-shaaban0/rgbd-visual-odometry/actions/workflows/tests.yml)
 
+*Self-study project, December 2026. The code was written with an AI coding assistant.*
+
 Where is the camera? This project recovers the full 6-DoF path of a hand-held depth camera from its images alone, and measures the error against motion capture.
 
 OpenCV only detects and matches features. The rest is written in NumPy and SciPy: SE(3) maths, RANSAC, Gauss-Newton pose refinement, keyframes, and a sparse pose-graph optimiser.
